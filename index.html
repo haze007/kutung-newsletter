@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kutung Newsletter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #C92027;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── Outer wrapper ── */
+    .nl {
+      width: 600px;
+      margin: 0 auto;
+      background: #C92027;
+    }
+
+    /* ── Header ── */
+    .nl-header {
+      height: 101px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #C92027;
+    }
+    .nl-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    /* ── Inner white card ── */
+    .nl-card {
+      background: #fff;
+      border-radius: 5px;
+      margin: 0 20px;
+      overflow: hidden;
+      /* subtle pink gradient overlay matching the SVG paint0_linear */
+      background-image: linear-gradient(180deg, rgba(255,230,230,0) 0%, rgba(255,200,191,0.18) 100%);
+    }
+
+    /* ── Hero ── */
+    .nl-hero {
+      position: relative;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .nl-hero-photo {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    /* Warm pink overlay matching SVG paint0_linear gradient */
+    .nl-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(255,200,180,0.28) 0%, rgba(201,32,39,0.12) 100%);
+      pointer-events: none;
+    }
+    /* Grid overlay: vertical + horizontal lines at ~15.5px spacing */
+    .nl-hero-grid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* ── Section spacing ── */
+    .nl-section {
+      padding: 32px 40px;
+    }
+    .nl-section-top {
+      padding: 28px 40px 0;
+    }
+    .nl-section-bottom {
+      padding: 0 40px 28px;
+    }
+
+    /* ── Label ── */
+    .nl-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #848283;
+      margin-bottom: 13px;
+      display: block;
+    }
+
+    /* ── Headings ── */
+    .nl-h1 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1A1A1A;
+      margin-bottom: 16px;
+    }
+    .nl-h1-red {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #C92027;
+      margin-bottom: 18px;
+    }
+
+    /* ── Body text ── */
+    .nl-body {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: #1A1A1A;
+      margin-bottom: 16px;
+    }
+    .nl-body:last-child { margin-bottom: 0; }
+
+    .nl-body-bold {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.65;
+      color: #1A1A1A;
+      margin-bottom: 16px;
+    }
+
+    /* ── Bullet list ── */
+    .nl-list {
+      padding-left: 20px;
+      margin-bottom: 16px;
+    }
+    .nl-list li {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.65;
+      color: #1A1A1A;
+      margin-bottom: 3px;
+    }
+
+    /* ── Divider ── */
+    .nl-divider {
+      height: 1px;
+      background: #E9E9E9;
+      margin: 0 40px;
+    }
+
+    /* ── Contact Us button ── */
+    .nl-btn {
+      display: block;
+      width: 240px;
+      margin: 26px auto 0;
+      background: #C92027;
+      color: #fff;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      line-height: 1;
+      padding: 16px 0;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+
+    /* ── Device / mockup cards ── */
+    .nl-mockup-card {
+      margin: 0 40px 26px;
+      border-radius: 10px;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .nl-mockup-card img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ── Contact photo card ── */
+    .nl-contact-photo-wrap {
+      margin: 0 40px 22px;
+      border-radius: 10px;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .nl-contact-photo-wrap img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ── Footer info (website/mail) ── */
+    .nl-footer-info {
+      padding: 40px 40px 32px;
+      text-align: center;
+      background: #FFEDE9;
+    }
+    .nl-footer-contact-item {
+      margin-bottom: 36px;
+    }
+    .nl-footer-contact-item:last-of-type { margin-bottom: 0; }
+
+    .nl-footer-icon {
+      display: block;
+      margin: 0 auto 8px;
+      width: 26px;
+      height: 26px;
+    }
+    .nl-footer-contact-label {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2F2F30;
+      margin-bottom: 5px;
+    }
+    .nl-footer-contact-link {
+      font-size: 18px;
+      font-weight: 700;
+      color: #8B1010;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+    .nl-footer-contact-link:hover { text-decoration: underline; }
+
+    .nl-footer-address {
+      font-size: 12px;
+      color: #5A5A5A;
+      line-height: 1.5;
+      margin-top: 32px;
+    }
+    .nl-footer-divider {
+      height: 1px;
+      background: #E2E2E2;
+      margin: 24px 0;
+    }
+    .nl-footer-unsub {
+      font-size: 13px;
+      color: #707070;
+    }
+    .nl-footer-unsub a {
+      color: #1A1A1A;
+      text-decoration: underline;
+    }
+
+    /* ── Footer bar ── */
+    .nl-footer-bar {
+      background: #C92027;
+      margin: 0 20px;
+      border-radius: 0 0 5px 5px;
+      padding: 18px 28px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nl-footer-bar-left {}
+    .nl-footer-bar-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .nl-footer-bar-logo-text { display: none; }
+    .nl-footer-bar-copy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.2px;
+    }
+    .nl-social-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .nl-social-icon {
+      width: 32px;
+      height: 32px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nl-social-icon svg {
+      display: block;
+    }
+
+    /* ── Bottom red border ── */
+    .nl-bottom-red {
+      height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="nl">
+
+    <!-- ════════════════════════════════
+         HEADER
+    ════════════════════════════════ -->
+    <header class="nl-header">
+      <a href="https://www.kutung.com" class="nl-logo">
+        <!-- Exact Kutung logo from Group 2941.svg -->
+        <svg width="168" height="20" viewBox="0 0 168 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M47.1302 19.6685H52.365L43.862 8.95028L51.8942 0.33149H46.9087L38.3225 9.36464V0.33149H33.8633V19.6685H38.3225V14.779L40.9261 12.0718L47.1302 19.6685Z" fill="white"/>
+          <path d="M65.4788 20C70.9905 20 74.2588 16.8508 74.2588 11.1602V0.33149H69.8272V10.9945C69.8272 14.6685 68.2485 16.1878 65.5065 16.1878C62.7921 16.1878 61.1857 14.6685 61.1857 10.9945V0.33149H56.6988V11.1602C56.6988 16.8508 59.967 20 65.4788 20Z" fill="white"/>
+          <path d="M85.1539 19.6685H89.6409V3.9779H95.8451V0.33149H78.9498V3.9779H85.1539V19.6685Z" fill="white"/>
+          <path d="M109.318 20C114.83 20 118.098 16.8508 118.098 11.1602V0.33149H113.667V10.9945C113.667 14.6685 112.088 16.1878 109.346 16.1878C106.632 16.1878 105.025 14.6685 105.025 10.9945V0.33149H100.538V11.1602C100.538 16.8508 103.806 20 109.318 20Z" fill="white"/>
+          <path d="M138.652 0.33149V12.0718L129.013 0.33149H125.302V19.6685H129.733V7.92818L139.4 19.6685H143.083V0.33149H138.652Z" fill="white"/>
+          <path d="M163.541 15.3591C162.406 15.9669 161.27 16.1878 160.051 16.1878C156.34 16.1878 153.764 13.6188 153.764 10C153.764 6.32597 156.34 3.81216 160.107 3.81216C162.073 3.81216 163.707 4.50276 165.12 5.99447L168 3.34254C166.117 1.16022 163.292 0 159.885 0C153.709 0 149.222 4.17127 149.222 10C149.222 15.8287 153.709 20 159.802 20C162.572 20 165.508 19.1436 167.64 17.5414V9.69613H163.541V15.3591Z" fill="white"/>
+          <path d="M19.1659 19.7425H0.575798C0.562089 19.7425 0.53467 19.7425 0.52096 19.7425C0.479832 19.7425 0.452413 19.7288 0.411284 19.7151C0.370156 19.7014 0.342737 19.6877 0.315318 19.674C0.301609 19.6603 0.287899 19.6603 0.26048 19.6465C0.246771 19.6328 0.233061 19.6328 0.219352 19.6191C0.205642 19.6191 0.205642 19.6054 0.191933 19.5917C0.178223 19.578 0.178223 19.578 0.164514 19.5643C0.150804 19.5506 0.137095 19.5369 0.123385 19.5231C0.109676 19.5094 0.0959664 19.4957 0.0959664 19.482C0.0822569 19.4683 0.0685474 19.4546 0.0685474 19.4409C0.0548379 19.4272 0.0548379 19.4135 0.0411284 19.386C0.027419 19.3586 0.0137095 19.3175 0.0137095 19.2901C0 19.249 0 19.2078 0 19.1667V0.575942C0 0.534812 0 0.493682 0.0137095 0.452552C0.027419 0.411422 0.027419 0.384002 0.0411284 0.342872C0.0548379 0.329162 0.0548379 0.315452 0.0685474 0.288032C0.0822569 0.274322 0.0822569 0.260612 0.0959664 0.233192C0.109676 0.233192 0.123385 0.219482 0.137095 0.205772C0.137095 0.192062 0.150804 0.178352 0.164514 0.164642C0.178223 0.164642 0.178223 0.150932 0.191933 0.137222C0.205642 0.137222 0.205642 0.123512 0.219352 0.123512C0.233061 0.109802 0.246771 0.096092 0.26048 0.096092C0.27419 0.082382 0.301609 0.068672 0.315318 0.068672C0.342737 0.041252 0.383866 0.0275421 0.411284 0.0275421C0.452413 0.0138321 0.479832 0.00012207 0.52096 0.00012207C0.53467 0.00012207 0.548379 0.00012207 0.575798 0.00012207C0.712893 0.00012207 0.863697 0.054962 0.973373 0.164642L10.6797 9.87132L12.0095 11.2012L19.5771 18.7691C19.9336 19.1256 19.6731 19.7425 19.1659 19.7425Z" fill="#F2F2F2"/>
+          <path d="M10.6797 9.87073L12.0095 11.2006L3.4685 19.7419H0.575798C0.562089 19.7419 0.53467 19.7419 0.52096 19.7419C0.479832 19.7419 0.452413 19.7282 0.411284 19.7145C0.370156 19.7008 0.342737 19.6871 0.315318 19.6734C0.301609 19.6597 0.287899 19.6597 0.26048 19.646C0.246771 19.6322 0.233061 19.6322 0.219352 19.6185C0.205642 19.6185 0.205642 19.6048 0.191933 19.5911C0.178223 19.5774 0.178223 19.5774 0.164514 19.5637C0.150804 19.55 0.137095 19.5363 0.123385 19.5226C0.109676 19.5088 0.0959664 19.4951 0.0959664 19.4814C0.0822569 19.4677 0.0685474 19.454 0.0685474 19.4403C0.0548379 19.4266 0.0548379 19.4129 0.0411284 19.3855C0.027419 19.358 0.0137095 19.3169 0.0137095 19.2895C0 19.2484 0 19.2072 0 19.1661V18.5492L9.67889 8.8699L10.6797 9.87073Z" fill="#D6D6D6"/>
+          <path d="M19.5771 0.973531L12.1192 8.43177L10.6797 9.87132L10.2821 10.2689L0.973373 19.578C0.863697 19.7014 0.712893 19.7425 0.575798 19.7425C0.562089 19.7425 0.53467 19.7425 0.52096 19.7425C0.479832 19.7425 0.452413 19.7288 0.411284 19.7151C0.370156 19.7014 0.342737 19.6877 0.315318 19.674C0.301609 19.6603 0.287899 19.6603 0.26048 19.6465C0.246771 19.6328 0.233061 19.6328 0.219352 19.6191C0.205642 19.6191 0.205642 19.6054 0.191933 19.5917C0.178223 19.578 0.178223 19.578 0.164514 19.5643C0.150804 19.5506 0.137095 19.5369 0.123385 19.5231C0.109676 19.5094 0.0959664 19.4957 0.0959664 19.482C0.0822569 19.4683 0.0685474 19.4546 0.0685474 19.4409C0.0548379 19.4272 0.0548379 19.4135 0.0411284 19.386C0.027419 19.3586 0.0137095 19.3175 0.0137095 19.2901C0 19.249 0 19.2078 0 19.1667V0.575942C0 0.534812 0 0.493682 0.0137095 0.452552C0.027419 0.411422 0.027419 0.384002 0.0411284 0.342872C0.0548379 0.329162 0.0548379 0.315452 0.0685474 0.288032C0.0822569 0.274322 0.0822569 0.260612 0.0959664 0.233192C0.109676 0.233192 0.123385 0.219482 0.137095 0.205772C0.137095 0.192062 0.150804 0.178352 0.164514 0.164642C0.178223 0.164642 0.178223 0.150932 0.191933 0.137222C0.205642 0.137222 0.205642 0.123512 0.219352 0.123512C0.233061 0.109802 0.246771 0.096092 0.26048 0.096092C0.27419 0.082382 0.301609 0.068672 0.315318 0.068672C0.342737 0.041252 0.383866 0.0275421 0.411284 0.0275421C0.452413 0.0138321 0.479832 0.00012207 0.52096 0.00012207C0.53467 0.00012207 0.548379 0.00012207 0.575798 0.00012207H19.1796C19.6731 0.00012207 19.9336 0.617072 19.5771 0.973531Z" fill="white"/>
+        </svg>
+      </a>
+    </header>
+
+    <!-- ════════════════════════════════
+         WHITE CARD
+    ════════════════════════════════ -->
+    <div class="nl-card">
+
+      <!-- ── HERO IMAGE ── -->
+      <div class="nl-hero">
+        <img
+          src="images/image0_1_4.png"
+          class="nl-hero-photo"
+          alt="Kutung team at work"
+        />
+        <div class="nl-hero-overlay"></div>
+        <!-- Grid line overlay matching SVG lines at 0.3 stroke #FFE6E6 -->
+        <svg class="nl-hero-grid" viewBox="0 0 560 310" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Vertical lines every ~15.5px from x=0 to x=560 -->
+          <line x1="15.5" y1="0" x2="15.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="31" y1="0" x2="31" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="46.5" y1="0" x2="46.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="62" y1="0" x2="62" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="77.5" y1="0" x2="77.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="93" y1="0" x2="93" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="108.5" y1="0" x2="108.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="124" y1="0" x2="124" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="139.5" y1="0" x2="139.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="155" y1="0" x2="155" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="170.5" y1="0" x2="170.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="186" y1="0" x2="186" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="201.5" y1="0" x2="201.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="217" y1="0" x2="217" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="232.5" y1="0" x2="232.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="248" y1="0" x2="248" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="263.5" y1="0" x2="263.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="279" y1="0" x2="279" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="294.5" y1="0" x2="294.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="310" y1="0" x2="310" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="325.5" y1="0" x2="325.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="341" y1="0" x2="341" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="356.5" y1="0" x2="356.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="372" y1="0" x2="372" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="387.5" y1="0" x2="387.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="403" y1="0" x2="403" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="418.5" y1="0" x2="418.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="434" y1="0" x2="434" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="449.5" y1="0" x2="449.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="465" y1="0" x2="465" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="480.5" y1="0" x2="480.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="496" y1="0" x2="496" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="511.5" y1="0" x2="511.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="527" y1="0" x2="527" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="542.5" y1="0" x2="542.5" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="558" y1="0" x2="558" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <!-- Horizontal lines every ~16.4px -->
+          <line x1="0" y1="16.4" x2="560" y2="16.4" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="32.8" x2="560" y2="32.8" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="49.2" x2="560" y2="49.2" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="65.6" x2="560" y2="65.6" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="82" x2="560" y2="82" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="98.4" x2="560" y2="98.4" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="114.8" x2="560" y2="114.8" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="131.2" x2="560" y2="131.2" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="147.6" x2="560" y2="147.6" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="164" x2="560" y2="164" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="180.4" x2="560" y2="180.4" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="196.8" x2="560" y2="196.8" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="213.2" x2="560" y2="213.2" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="229.6" x2="560" y2="229.6" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="246" x2="560" y2="246" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="262.4" x2="560" y2="262.4" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="278.8" x2="560" y2="278.8" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="295.2" x2="560" y2="295.2" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+          <line x1="0" y1="310" x2="560" y2="310" stroke="#FFE6E6" stroke-width="0.4" opacity="0.22"/>
+        </svg>
+      </div>
+
+      <!-- ── NEW UPDATES ── -->
+      <div class="nl-section">
+        <span class="nl-label">NEW UPDATES</span>
+        <h1 class="nl-h1">We have now grown bigger</h1>
+        <p class="nl-body-bold">
+          With our team now growing to 30+ members, we're excited to step into new horizons across the Middle East and the US.
+        </p>
+        <p class="nl-body">
+          We're partnering with new clients in the Entertainment, Manufacturing, and Education sectors, taking on ambitious projects, moving faster, and creating even greater impact along the way.
+        </p>
+        <a href="https://www.kutung.com" class="nl-btn">Contact Us</a>
+      </div>
+
+      <div class="nl-divider"></div>
+
+      <!-- ── EDTECH ── -->
+      <div class="nl-section-top">
+        <span class="nl-label">OUR TAKE ON THE TREND</span>
+        <h2 class="nl-h1">EdTech is growing and we are there</h2>
+      </div>
+
+      <div class="nl-mockup-card">
+        <img src="images/comp_edtech.png" alt="EdTech platform mockup" />
+      </div>
+
+      <div class="nl-section-bottom">
+        <p class="nl-body-bold">
+          Education is rapidly evolving, and in today's EdTech landscape, engagement is just as critical as the content itself.
+        </p>
+        <p class="nl-body">
+          We're addressing this through platforms like Baizait, where we focus on building learning experiences that:
+        </p>
+        <ul class="nl-list">
+          <li>Use gamification to keep students actively involved</li>
+          <li>Track real engagement to understand participation</li>
+          <li>Introduce financial literacy alongside the regular curriculum</li>
+        </ul>
+        <p class="nl-body">
+          This helps create learning that is not just interactive, but also practical and easier to retain.
+        </p>
+      </div>
+
+      <div class="nl-divider"></div>
+
+      <!-- ── AI DESIGN TOOLS ── -->
+      <div class="nl-section-top">
+        <span class="nl-label">NEWS</span>
+        <h2 class="nl-h1">Adapting to AI design tools<br>and why it matters</h2>
+      </div>
+
+      <div class="nl-mockup-card" style="margin-left:0;margin-right:0;border-radius:0;">
+        <img src="images/comp_ai.png" alt="AI design tools — phone and laptop mockup" />
+      </div>
+
+      <div class="nl-section-bottom">
+        <p class="nl-body-bold">
+          AI tools like Claude and Figma Make are becoming a regular part of modern design workflows.
+        </p>
+        <p class="nl-body">
+          They help teams move faster, explore more ideas, and improve how products are built.<br />
+          At Kutung, we are actively integrating these tools into our process so we can deliver faster while maintaining strong design thinking and quality.
+        </p>
+      </div>
+
+      <div class="nl-divider"></div>
+
+      <!-- ── WHAT WE OFFER ── -->
+      <div class="nl-section-top">
+        <span class="nl-label">WHAT WE OFFER</span>
+        <h2 class="nl-h1">We will put together the right team for you</h2>
+      </div>
+
+      <div class="nl-mockup-card">
+        <img src="images/comp_offer.png" alt="Team roles diagram" />
+      </div>
+
+      <div class="nl-section-bottom">
+        <p class="nl-body">
+          Finding the right team and getting started can take time. We help you skip that step.
+        </p>
+        <p class="nl-body">
+          We offer ready-to-collaborate teams that can plug into your projects and start delivering immediately.
+        </p>
+        <p class="nl-body-bold">Available across:</p>
+        <ul class="nl-list">
+          <li>Project-based work</li>
+          <li>Retainers for ongoing support</li>
+          <li>White-labelled solutions</li>
+        </ul>
+        <p class="nl-body">
+          Our focus is to give you the right expertise, without the delays of hiring and onboarding.
+        </p>
+      </div>
+
+      <div class="nl-divider"></div>
+
+      <!-- ── GET IN TOUCH ── -->
+      <div class="nl-section-top">
+        <span class="nl-label">HAVE A PROJECT IN MIND?</span>
+        <h2 class="nl-h1-red">Get in touch with us</h2>
+      </div>
+
+      <div class="nl-contact-photo-wrap">
+        <img src="images/comp_contact.png" alt="Get in touch with Kutung" />
+      </div>
+
+      <div class="nl-section-bottom">
+        <p class="nl-body">
+          If you're planning a new project, improving an existing product, or exploring new opportunities — we'd be happy to talk.
+        </p>
+        <p class="nl-body">
+          Let's connect and see how we can work together.
+        </p>
+        <a href="https://www.kutung.com" class="nl-btn" style="margin-top:22px; margin-bottom:8px;">Contact Us</a>
+      </div>
+
+      <!-- ── FOOTER INFO ── -->
+      <div class="nl-footer-info">
+
+        <!-- Website -->
+        <div class="nl-footer-contact-item">
+          <svg class="nl-footer-icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="15" cy="15" r="13" stroke="#1A1A1A" stroke-width="1.5"/>
+            <ellipse cx="15" cy="15" rx="5.5" ry="13" stroke="#1A1A1A" stroke-width="1.5"/>
+            <line x1="2" y1="15" x2="28" y2="15" stroke="#1A1A1A" stroke-width="1.5"/>
+            <line x1="3.5" y1="9.5" x2="26.5" y2="9.5" stroke="#1A1A1A" stroke-width="1.5"/>
+            <line x1="3.5" y1="20.5" x2="26.5" y2="20.5" stroke="#1A1A1A" stroke-width="1.5"/>
+          </svg>
+          <p class="nl-footer-contact-label">WEBSITE</p>
+          <a href="https://www.kutung.com" class="nl-footer-contact-link">www.kutung.com</a>
+        </div>
+
+        <!-- Mail -->
+        <div class="nl-footer-contact-item">
+          <svg class="nl-footer-icon" width="30" height="26" viewBox="0 0 30 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="28" height="24" rx="3" stroke="#1A1A1A" stroke-width="1.5"/>
+            <polyline points="1,1 15,14 29,1" stroke="#1A1A1A" stroke-width="1.5" fill="none"/>
+          </svg>
+          <p class="nl-footer-contact-label">MAIL</p>
+          <a href="mailto:hello@kutung.com" class="nl-footer-contact-link">hello@kutung.com</a>
+        </div>
+
+        <div class="nl-footer-divider"></div>
+
+        <p class="nl-footer-address">
+          © 2026 Kutung Design Labs / #57, TTK Road, CIT Colony, Alwarpet, Chennai 60001
+        </p>
+
+        <div class="nl-footer-divider"></div>
+
+        <p class="nl-footer-unsub">
+          <a href="#">Unsubscribe</a> – If you no longer want to be part of our mailing list.
+        </p>
+
+      </div>
+
+    </div><!-- /nl-card -->
+
+    <!-- ════════════════════════════════
+         FOOTER BAR (red)
+    ════════════════════════════════ -->
+    <div class="nl-footer-bar">
+      <div class="nl-footer-bar-left">
+        <div class="nl-footer-bar-logo">
+          <svg width="143" height="17" viewBox="0 0 168 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M47.1302 19.6685H52.365L43.862 8.95028L51.8942 0.33149H46.9087L38.3225 9.36464V0.33149H33.8633V19.6685H38.3225V14.779L40.9261 12.0718L47.1302 19.6685Z" fill="white"/>
+            <path d="M65.4788 20C70.9905 20 74.2588 16.8508 74.2588 11.1602V0.33149H69.8272V10.9945C69.8272 14.6685 68.2485 16.1878 65.5065 16.1878C62.7921 16.1878 61.1857 14.6685 61.1857 10.9945V0.33149H56.6988V11.1602C56.6988 16.8508 59.967 20 65.4788 20Z" fill="white"/>
+            <path d="M85.1539 19.6685H89.6409V3.9779H95.8451V0.33149H78.9498V3.9779H85.1539V19.6685Z" fill="white"/>
+            <path d="M109.318 20C114.83 20 118.098 16.8508 118.098 11.1602V0.33149H113.667V10.9945C113.667 14.6685 112.088 16.1878 109.346 16.1878C106.632 16.1878 105.025 14.6685 105.025 10.9945V0.33149H100.538V11.1602C100.538 16.8508 103.806 20 109.318 20Z" fill="white"/>
+            <path d="M138.652 0.33149V12.0718L129.013 0.33149H125.302V19.6685H129.733V7.92818L139.4 19.6685H143.083V0.33149H138.652Z" fill="white"/>
+            <path d="M163.541 15.3591C162.406 15.9669 161.27 16.1878 160.051 16.1878C156.34 16.1878 153.764 13.6188 153.764 10C153.764 6.32597 156.34 3.81216 160.107 3.81216C162.073 3.81216 163.707 4.50276 165.12 5.99447L168 3.34254C166.117 1.16022 163.292 0 159.885 0C153.709 0 149.222 4.17127 149.222 10C149.222 15.8287 153.709 20 159.802 20C162.572 20 165.508 19.1436 167.64 17.5414V9.69613H163.541V15.3591Z" fill="white"/>
+            <path d="M19.1659 19.7425H0.575798C0.562089 19.7425 0.53467 19.7425 0.52096 19.7425C0.479832 19.7425 0.452413 19.7288 0.411284 19.7151C0.370156 19.7014 0.342737 19.6877 0.315318 19.674C0.301609 19.6603 0.287899 19.6603 0.26048 19.6465C0.246771 19.6328 0.233061 19.6328 0.219352 19.6191C0.205642 19.6191 0.205642 19.6054 0.191933 19.5917C0.178223 19.578 0.178223 19.578 0.164514 19.5643C0.150804 19.5506 0.137095 19.5369 0.123385 19.5231C0.109676 19.5094 0.0959664 19.4957 0.0959664 19.482C0.0822569 19.4683 0.0685474 19.4546 0.0685474 19.4409C0.0548379 19.4272 0.0548379 19.4135 0.0411284 19.386C0.027419 19.3586 0.0137095 19.3175 0.0137095 19.2901C0 19.249 0 19.2078 0 19.1667V0.575942C0 0.534812 0 0.493682 0.0137095 0.452552C0.027419 0.411422 0.027419 0.384002 0.0411284 0.342872C0.0548379 0.329162 0.0548379 0.315452 0.0685474 0.288032C0.0822569 0.274322 0.0822569 0.260612 0.0959664 0.233192C0.109676 0.233192 0.123385 0.219482 0.137095 0.205772C0.137095 0.192062 0.150804 0.178352 0.164514 0.164642C0.178223 0.164642 0.178223 0.150932 0.191933 0.137222C0.205642 0.137222 0.205642 0.123512 0.219352 0.123512C0.233061 0.109802 0.246771 0.096092 0.26048 0.096092C0.27419 0.082382 0.301609 0.068672 0.315318 0.068672C0.342737 0.041252 0.383866 0.0275421 0.411284 0.0275421C0.452413 0.0138321 0.479832 0.00012207 0.52096 0.00012207C0.53467 0.00012207 0.548379 0.00012207 0.575798 0.00012207C0.712893 0.00012207 0.863697 0.054962 0.973373 0.164642L10.6797 9.87132L12.0095 11.2012L19.5771 18.7691C19.9336 19.1256 19.6731 19.7425 19.1659 19.7425Z" fill="#F2F2F2"/>
+            <path d="M10.6797 9.87073L12.0095 11.2006L3.4685 19.7419H0.575798C0.562089 19.7419 0.53467 19.7419 0.52096 19.7419C0.479832 19.7419 0.452413 19.7282 0.411284 19.7145C0.370156 19.7008 0.342737 19.6871 0.315318 19.6734C0.301609 19.6597 0.287899 19.6597 0.26048 19.646C0.246771 19.6322 0.233061 19.6322 0.219352 19.6185C0.205642 19.6185 0.205642 19.6048 0.191933 19.5911C0.178223 19.5774 0.178223 19.5774 0.164514 19.5637C0.150804 19.55 0.137095 19.5363 0.123385 19.5226C0.109676 19.5088 0.0959664 19.4951 0.0959664 19.4814C0.0822569 19.4677 0.0685474 19.454 0.0685474 19.4403C0.0548379 19.4266 0.0548379 19.4129 0.0411284 19.3855C0.027419 19.358 0.0137095 19.3169 0.0137095 19.2895C0 19.2484 0 19.2072 0 19.1661V18.5492L9.67889 8.8699L10.6797 9.87073Z" fill="#D6D6D6"/>
+            <path d="M19.5771 0.973531L12.1192 8.43177L10.6797 9.87132L10.2821 10.2689L0.973373 19.578C0.863697 19.7014 0.712893 19.7425 0.575798 19.7425C0.562089 19.7425 0.53467 19.7425 0.52096 19.7425C0.479832 19.7425 0.452413 19.7288 0.411284 19.7151C0.370156 19.7014 0.342737 19.6877 0.315318 19.674C0.301609 19.6603 0.287899 19.6603 0.26048 19.6465C0.246771 19.6328 0.233061 19.6328 0.219352 19.6191C0.205642 19.6191 0.205642 19.6054 0.191933 19.5917C0.178223 19.578 0.178223 19.578 0.164514 19.5643C0.150804 19.5506 0.137095 19.5369 0.123385 19.5231C0.109676 19.5094 0.0959664 19.4957 0.0959664 19.482C0.0822569 19.4683 0.0685474 19.4546 0.0685474 19.4409C0.0548379 19.4272 0.0548379 19.4135 0.0411284 19.386C0.027419 19.3586 0.0137095 19.3175 0.0137095 19.2901C0 19.249 0 19.2078 0 19.1667V0.575942C0 0.534812 0 0.493682 0.0137095 0.452552C0.027419 0.411422 0.027419 0.384002 0.0411284 0.342872C0.0548379 0.329162 0.0548379 0.315452 0.0685474 0.288032C0.0822569 0.274322 0.0822569 0.260612 0.0959664 0.233192C0.109676 0.233192 0.123385 0.219482 0.137095 0.205772C0.137095 0.192062 0.150804 0.178352 0.164514 0.164642C0.178223 0.164642 0.178223 0.150932 0.191933 0.137222C0.205642 0.137222 0.205642 0.123512 0.219352 0.123512C0.233061 0.109802 0.246771 0.096092 0.26048 0.096092C0.27419 0.082382 0.301609 0.068672 0.315318 0.068672C0.342737 0.041252 0.383866 0.0275421 0.411284 0.0275421C0.452413 0.0138321 0.479832 0.00012207 0.52096 0.00012207C0.53467 0.00012207 0.548379 0.00012207 0.575798 0.00012207H19.1796C19.6731 0.00012207 19.9336 0.617072 19.5771 0.973531Z" fill="white"/>
+          </svg>
+        </div>
+        <p class="nl-footer-bar-copy">©2025 Kutung Design Pvt. Ltd.</p>
+      </div>
+
+      <div class="nl-social-row">
+        <!-- LinkedIn -->
+        <a href="#" class="nl-social-icon" aria-label="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C92027" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+        <!-- Instagram -->
+        <a href="#" class="nl-social-icon" aria-label="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C92027" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4.5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="#C92027" stroke="none"/>
+          </svg>
+        </a>
+        <!-- Facebook -->
+        <a href="#" class="nl-social-icon" aria-label="Facebook">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C92027" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <!-- Behance -->
+        <a href="#" class="nl-social-icon" aria-label="Behance">
+          <svg width="16" height="11" viewBox="0 0 24 16" fill="#C92027" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.5 1h7v1.5h-7zM1 0h7.5c2.5 0 4.5 1.5 4.5 4 0 1.5-.7 2.8-1.8 3.5 1.5.6 2.5 2 2.5 3.8C13.7 14 11.5 16 8.7 16H1V0zm2.5 6.5H8c1.2 0 2.2-.8 2.2-2S9.2 2.5 8 2.5H3.5V6.5zm0 7H8.7c1.4 0 2.5-1 2.5-2.3S10 8.8 8.7 8.8H3.5V13.5zm12-10C13 3.5 11 6 11 8.5h9.5c-.2-2.7-2-5-5.5-5zm5.5 7H11c.2 2.2 1.8 3.8 4.5 3.8 1.5 0 2.8-.7 3.5-1.8h2.2c-.8 2.5-3.2 4-5.7 4C12 15.5 9 12.5 9 8.5 9 4.5 12 1.5 15.5 1.5S22 4.5 22 8.5c0 .3 0 .7-.1 1H15.5 21z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="nl-bottom-red"></div>
+
+  </div><!-- /nl -->
+</body>
+</html>

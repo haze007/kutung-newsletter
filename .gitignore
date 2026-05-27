@@ -1,0 +1,21 @@
+# Large source/render files — not needed for the deployable newsletter
+pages/
+images/image0_1_4.png
+images/image1_1_4.png
+images/image2_1_4.png
+images/image3_1_4.png
+images/image4_1_4.png
+images/image5_1_4.png
+images/image6_1_4.png
+images/image7_1_4.png
+images/image8_1_4.png
+images/image9_1_4.png
+images/image10_1_4.png
+images/edtech_card.png
+images/ai_card.png
+images/offer_card.png
+images/contact_card.png
+images/ai_icons_row.png
+
+# macOS
+.DS_Store
